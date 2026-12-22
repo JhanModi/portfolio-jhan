@@ -53,6 +53,8 @@ a paragraph. **bold**, *italic*, `code` and [links](https://example.com) work.
 
 > a pull quote
 
+(a code block between ``` fences)
+
 ::figure anatomy
 
 :::aside from my builds
@@ -60,7 +62,7 @@ a boxed aside, for evidence from a repo.
 :::
 ```
 
-`cover` and `::figure` take the name of a drawing in `src/components/figures/` (only `anatomy` so far); leave `cover` out for a card without a picture. Reading time is worked out from the word count.
+`cover` and `::figure` take a drawing's name from `src/components/figures/index.ts`: `anatomy`, `questions`, or `matcher` (interactive, so it can't be a cover). Leave `cover` out for a card without a picture. Reading time is worked out from the word count.
 
 ## Still to do
 

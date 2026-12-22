@@ -1,5 +1,5 @@
 import { formatDate, type NoteMeta } from "@/lib/notes";
-import { FIGURES } from "./figures/AgentAnatomy";
+import { FIGURES } from "./figures";
 import { Icon } from "./Icon";
 
 export function NoteCard({ note }: { note: NoteMeta }) {

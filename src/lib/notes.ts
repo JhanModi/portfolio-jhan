@@ -1,6 +1,6 @@
 // Notes live as markdown files in content/notes/<slug>.md and are read at build time.
 // Supported: ## and ### headings, paragraphs, - and 1. lists, > quotes, pipe tables,
-// **bold**, *italic*, `code`, [links](url), "::figure name" and ":::aside title … :::".
+// ``` code fences, **bold**, *italic*, `code`, [links](url), "::figure name" and ":::aside title … :::".
 import fs from "node:fs";
 import path from "node:path";
 
@@ -13,6 +13,7 @@ export type Block =
   | { t: "ul"; items: string[] }
   | { t: "ol"; items: string[] }
   | { t: "quote"; text: string }
+  | { t: "code"; lines: string[] }
   | { t: "table"; head: string[]; rows: string[][] }
   | { t: "figure"; name: string }
   | { t: "aside"; title: string; blocks: Block[] };
@@ -60,6 +61,7 @@ function frontmatter(src: string) {
 const isUl = (t: string) => /^[-*] /.test(t);
 const isOl = (t: string) => /^\d+\. /.test(t);
 const startsBlock = (t: string) =>
+  t.startsWith("```") ||
   t.startsWith("#") || t.startsWith("|") || t.startsWith(">") || t.startsWith("::") || isUl(t) || isOl(t);
 
 function cells(row: string) {
@@ -92,6 +94,14 @@ export function parseBlocks(src: string): Block[] {
     const t = lines[i].trim();
     if (!t) {
       i++;
+      continue;
+    }
+    if (t.startsWith("```")) {
+      const code: string[] = [];
+      i++;
+      while (i < lines.length && !lines[i].trim().startsWith("```")) code.push(lines[i++]);
+      i++;
+      out.push({ t: "code", lines: code });
       continue;
     }
     if (t.startsWith(":::")) {

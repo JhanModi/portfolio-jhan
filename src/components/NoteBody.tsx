@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { Block } from "@/lib/notes";
-import { FIGURES } from "./figures/AgentAnatomy";
+import { FIGURES } from "./figures";
 
 const TOKEN = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g;
 
@@ -95,10 +95,18 @@ export function NoteBody({ blocks }: { blocks: Block[] }) {
                 </p>
               </blockquote>
             );
-          case "table":
+          case "code":
+            return (
+              <pre key={i} className="note-code">
+                <code>{b.lines.join("\n")}</code>
+              </pre>
+            );
+          case "table": {
+            // pixel row labels only when they're all short words
+            const plain = b.rows.some((r) => /\d/.test(r[0] ?? "") || (r[0] ?? "").length > 24);
             return (
               <div key={i} className="note-table-wrap">
-                <table className="note-table">
+                <table className={`note-table ${plain ? "note-table--plain" : ""}`}>
                   <thead>
                     <tr>
                       {b.head.map((h, j) => (
@@ -128,6 +136,7 @@ export function NoteBody({ blocks }: { blocks: Block[] }) {
                 </table>
               </div>
             );
+          }
           case "figure": {
             const Fig = FIGURES[b.name];
             if (!Fig) return null;

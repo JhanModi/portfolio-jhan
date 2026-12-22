@@ -27,7 +27,7 @@ const BRAIN = [
 
 const HEART = [".##.##.", "#######", "#######", ".#####.", "..###..", "...#..."];
 
-function Sprite({ rows, x, y, fill }: { rows: string[]; x: number; y: number; fill: string }) {
+export function Sprite({ rows, x, y, fill }: { rows: string[]; x: number; y: number; fill: string }) {
   const rects: { x: number; y: number; w: number }[] = [];
   rows.forEach((row, ry) => {
     let start = -1;
@@ -151,7 +151,3 @@ export function AgentAnatomy({ markers = true }: { markers?: boolean }) {
     </svg>
   );
 }
-
-export const FIGURES: Record<string, (p: { markers?: boolean }) => React.ReactNode> = {
-  anatomy: AgentAnatomy,
-};
